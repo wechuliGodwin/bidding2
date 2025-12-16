@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('bids', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('asset_id')->constrained()->cascadeOnDelete();
+            $table->string('bidder_name');
+            $table->string('bidder_email');
+            $table->string('bidder_phone')->nullable();
+            $table->decimal('unit_price', 15, 2)->nullable();   // price per unit
+            $table->unsignedInteger('quantity');                // quantity they want to buy
+            $table->decimal('total_amount', 15, 2)->nullable(); // auto-computed
+            $table->text('remarks')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('bids');
+    }
+};
